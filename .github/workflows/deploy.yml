@@ -6,7 +6,7 @@ on:
       - develop
 
 jobs:
-  deploy:
+  build:
     name: Build and push the image
     uses: aukilabs/github-actions/.github/workflows/javascript-workflow.yml@feature/PL-88-deploy-workflow
     with:
@@ -21,9 +21,9 @@ jobs:
       aws_secret_access_key: ${{ secrets.GLOBAL_COMMON_AWS_SECRET_ACCESS_KEY }}
       aws_region: ${{ secrets.GLOBAL_COMMON_AWS_REGION }}
 
-  sync:
+  deploy:
     name: Deploy to dev
-    needs: deploy
+    needs: build
     uses: aukilabs/github-actions/.github/workflows/deploy-dev.yml@feature/PL-88-deploy-workflow
     secrets:
       GLOBAL_ARGOCD_TOKEN_AUKI_DEV: ${{ secrets.GLOBAL_ARGOCD_TOKEN_AUKI_DEV }}

@@ -8,7 +8,7 @@ on:
 jobs:
   deploy:
     name: Build and push the image, and deploy it to dev
-    uses: aukilabs/github-actions/.github/workflows/javascript-workflow.yml@feature/PL-88-deploy-workflow
+    uses: aukilabs/github-actions/.github/workflows/javascript-workflow.yml@v2
     with:
       enable_build: true
       enable_tag_latest: true

@@ -6,13 +6,13 @@ on:
       - develop
 
 jobs:
-  build:
-    name: Build and push the image
+  deploy:
+    name: Build and push the image, and deploy it to dev
     uses: aukilabs/github-actions/.github/workflows/javascript-workflow.yml@feature/PL-88-deploy-workflow
     with:
       enable_build: true
       enable_tag_latest: true
-      wait_for_replication: true
+      deploy: true
       image_name: ${{ github.event.repository.name }}
       runner: ubuntu-latest
       docker_platforms: linux/amd64,linux/arm64
@@ -20,10 +20,4 @@ jobs:
       aws_access_key: ${{ secrets.GLOBAL_COMMON_AWS_ACCESS_KEY }}
       aws_secret_access_key: ${{ secrets.GLOBAL_COMMON_AWS_SECRET_ACCESS_KEY }}
       aws_region: ${{ secrets.GLOBAL_COMMON_AWS_REGION }}
-
-  deploy:
-    name: Deploy to dev
-    needs: build
-    uses: aukilabs/github-actions/.github/workflows/deploy-dev.yml@feature/PL-88-deploy-workflow
-    secrets:
       GLOBAL_ARGOCD_TOKEN_AUKI_DEV: ${{ secrets.GLOBAL_ARGOCD_TOKEN_AUKI_DEV }}

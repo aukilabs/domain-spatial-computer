@@ -7,14 +7,12 @@ on:
 
 jobs:
   deploy:
-    name: Build, push and deploy
+    name: Build and push the image, and deploy it to dev
     uses: aukilabs/github-actions/.github/workflows/javascript-workflow.yml@v2
     with:
       enable_build: true
-      enable_sync: true
-      enable_restart: true
       enable_tag_latest: true
-      argocd_host: "argocd.dev.aukiverse.com"
+      deploy: true
       image_name: ${{ github.event.repository.name }}
       runner: ubuntu-latest
       docker_platforms: linux/amd64,linux/arm64
